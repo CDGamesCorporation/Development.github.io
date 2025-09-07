@@ -1,0 +1,302 @@
+# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CD Games Entertainment</title>
+    <link rel="icon" href="https://sun9-3.userapi.com/s/v1/ig2/BTSz9vOXkT_sJI1a2OD34Nb2wBp7I6lFO7oY4cR15Q5eybz-xHhwQopfF-JubC_yUurnf9H3pOEpcvBxFavxZ77l.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&from=bu&cs=720x0" type="image/jpeg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #121212;
+            color: #00cc66;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Стили для шапки и логотипа */
+        header {
+            background: linear-gradient(135deg, #006400 0%, #00cc66 1000%);
+            padding: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .logo-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            max-width: 900px; /* Увеличен с 200px до 300px */
+            height: auto;
+            transition: transform 0.3s ease;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Навигационное меню */
+        nav {
+            background-color: #1a1a1a;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #00cc66;
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background-color: #00cc66;
+            color: #121212;
+        }
+        
+        /* Основной контент */
+        .main-content {
+            padding: 40px 0;
+            background-color: #1a1a1a;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .content-section {
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #00cc66;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #00cc66;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #00cc66;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: #1a1a1a;
+            color: #00cc66;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 2px solid #00cc66;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            color: #00cc66;
+            text-decoration: none;
+            padding: 10px 15px;
+            border: 1px solid #00cc66;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #00cc66;
+            color: #121212;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .logo {
+                max-width: 600px; /* Увеличен для мобильных устройств */
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .logo {
+                max-width: 180px; /* Увеличен для мобильных устройств */
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-links a {
+                padding: 8px 12px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка с логотипом -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="https://sun9-3.userapi.com/s/v1/ig2/BTSz9vOXkT_sJI1a2OD34Nb2wBp7I6lFO7oY4cR15Q5eybz-xHhwQopfF-JubC_yUurnf9H3pOEpcvBxFavxZ77l.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720&from=bu&cs=720x0" 
+                     alt="CD Games Entertainment" 
+                     class="logo" 
+                     width="500" 
+                     height="500"> <!-- Увеличен с 200 до 300 -->
+            </div>
+        </div>
+    </header>
+    
+    <!-- Навигационное меню -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#portfolio">Наши игры</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Основной контент -->
+    <main class="container main-content">
+        <section id="home" class="content-section">
+            <h1>Добро пожаловать в CD Games </h1>
+            <div style="display: flex; justify-content: center; align-items: center; height: 10vh;">
+    <p style="font-family: 'Monospace Regular', monospace;">Games are a way to relax</p>
+    
+</div>
+    
+        
+        <section id="about" class="content-section">
+            <h2>О нас</h2>
+            <p>Наше объединение создано в 2025 году с целью создания компьютерных игр в различных жанрах. Разработка ведётся при помощи игрового движка Godot Engine.</p>
+            <p>В данный момент наше объединение не имеет полностью изданных игр, но мы активно работаем над несколькими проектами.</p>
+        </section>
+        
+        <section id="services" class="content-section">
+            <h2>Наша специализация</h2>
+            <p>• Разработка игр под PC  платформы</p>
+            <p>• Создание игровых концепций и дизайна</p>
+            <p>• Программирование игровой логики</p>
+            <p>• Создание 2D и 3D графики</p>
+            <p>• Написание игровых сценариев</p>
+        </section>
+        
+        <section id="portfolio" class="content-section">
+            <h2>Наши проекты</h2>
+            <p>Здесь будут представлены наши игровые проекты.</p>
+            <p>Следите за обновлениями в нашем Telegram-канале!</p>
+        </section>
+    </main>
+    
+    <!-- Подвал -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2025 Все права защищены. CD Games Entertainment</p>
+            <div class="social-links">
+                <a href="https://t.me/CDGamess" target="_blank">Telegram</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
